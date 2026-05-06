@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Microsoft AI Cards 2025</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Segoe+UI:wght@300;400;600;700&family=DM+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+  :root {
+    --bg: #f0f2f5;
+    --surface: #ffffff;
+    --text: #1a1a2e;
+    --text-muted: #666;
+    --border: #e0e4eb;
+    --radius: 16px;
+    --shadow: 0 4px 24px rgba(0,0,0,0.10);
+    --shadow-hover: 0 8px 40px rgba(0,0,0,0.18);
+
+    /* Category colors */
+    --c-gestion: #0067B8;
+    --c-analisis: #0E7A7A;
+    --c-automatizacion: #3a3a3a;
+    --c-decisiones: #5C3A1E;
+    --c-percepcion: #4B2982;
+    --c-procesamiento: #7A3C10;
+    --c-comunicacion: #7A1D38;
+    --c-reconocimiento: #5B2D8E;
+    --c-conciencia: #1B5E20;
+    --c-content: #6A2FA0;
+    --c-optimizacion: #1A3A7A;
+    --c-navegacion: #7A5818;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, #0067B8 0%, #00A4EF 100%);
+    color: white;
+    padding: 36px 40px 28px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.15);
+  }
+  header h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.7rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 4px;
+  }
+  header p { font-size: 0.88rem; opacity: 0.85; margin-bottom: 20px; }
+
+  .search-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .search-bar input {
+    flex: 1;
+    max-width: 340px;
+    padding: 10px 16px;
+    border-radius: 50px;
+    border: none;
+    font-size: 0.9rem;
+    font-family: 'DM Sans', sans-serif;
+    background: rgba(255,255,255,0.2);
+    color: white;
+    outline: none;
+    transition: background 0.2s;
+  }
+  .search-bar input::placeholder { color: rgba(255,255,255,0.7); }
+  .search-bar input:focus { background: rgba(255,255,255,0.3); }
+
+  .count-badge {
+    background: rgba(255,255,255,0.2);
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+
+  /* FILTERS */
+  .filters-wrapper {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    padding: 14px 40px;
+    overflow-x: auto;
+    position: sticky;
+    top: 130px;
+    z-index: 90;
+    scrollbar-width: none;
+  }
+  .filters-wrapper::-webkit-scrollbar { display: none; }
+  .filters {
+    display: flex;
+    gap: 8px;
+    white-space: nowrap;
+    align-items: center;
+  }
+  .filter-btn {
+    padding: 7px 16px;
+    border-radius: 50px;
+    border: 2px solid transparent;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+    background: #f0f2f5;
+    color: #444;
+  }
+  .filter-btn:hover { transform: translateY(-1px); box-shadow: 0 3px 12px rgba(0,0,0,0.12); }
+  .filter-btn.active {
+    color: white;
+    border-color: transparent;
+  }
+  .filter-btn[data-cat="all"].active { background: #1a1a2e; }
+  .filter-btn[data-cat="Gestión de la información"].active { background: var(--c-gestion); }
+  .filter-btn[data-cat="Análisis de datos y predictivo"].active { background: var(--c-analisis); }
+  .filter-btn[data-cat="Automatización de tareas"].active { background: var(--c-automatizacion); }
+  .filter-btn[data-cat="Toma de decisiones"].active { background: var(--c-decisiones); }
+  .filter-btn[data-cat="Percepción visual"].active { background: var(--c-percepcion); }
+  .filter-btn[data-cat="Procesamiento de texto"].active { background: var(--c-procesamiento); }
+  .filter-btn[data-cat="Comunicación"].active { background: var(--c-comunicacion); }
+  .filter-btn[data-cat="Reconocimiento de voz"].active { background: var(--c-reconocimiento); }
+  .filter-btn[data-cat="Conciencia ambiental"].active { background: var(--c-conciencia); }
+  .filter-btn[data-cat="Content creation"].active { background: var(--c-content); }
+  .filter-btn[data-cat="Optimización de procesos"].active { background: var(--c-optimizacion); }
+  .filter-btn[data-cat="Navegación y control"].active { background: var(--c-navegacion); }
+
+  /* GRID */
+  .grid-container {
+    padding: 32px 40px 60px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+  }
+
+  /* CARD */
+  .card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, opacity 0.2s;
+    cursor: default;
+    display: flex;
+    flex-direction: column;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+  }
+  .card.hidden {
+    display: none;
+  }
+
+  .card-header {
+    padding: 22px 22px 18px;
+    color: white;
+    position: relative;
+    min-height: 130px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  .card-header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .card-category {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    opacity: 0.85;
+    margin-bottom: 6px;
+    background: rgba(255,255,255,0.15);
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 50px;
+  }
+  .card-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.3px;
+  }
+  .cat-icon {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    font-size: 1.8rem;
+    opacity: 0.35;
+  }
+
+  .card-body {
+    padding: 18px 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .card-section-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #999;
+    margin-bottom: 4px;
+  }
+  .card-desc {
+    font-size: 0.87rem;
+    color: #444;
+    line-height: 1.55;
+  }
+  .card-examples {
+    font-size: 0.83rem;
+    color: #555;
+    line-height: 1.5;
+  }
+  .card-examples li {
+    margin-bottom: 5px;
+    padding-left: 4px;
+  }
+  .card-examples li::marker { color: #bbb; }
+
+  .card-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 14px 20px 16px;
+    border-top: 1px solid var(--border);
+  }
+  .tool-tag {
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 50px;
+    background: #f0f2f5;
+    color: #555;
+    border: 1px solid #e2e6ed;
+    transition: all 0.15s;
+  }
+
+  /* COPY BUTTON */
+  .card-actions {
+    padding: 0 20px 14px;
+    display: flex;
+    justify-content: flex-end;
+  }
+  .copy-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    background: #f0f2f5;
+    color: #555;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .copy-btn:hover { background: #e2e6ed; color: #333; transform: scale(1.03); }
+  .copy-btn.copied { background: #e6f9ee; color: #1a7a45; }
+  .copy-btn svg { flex-shrink: 0; }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: #1a1a2e;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 50px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    z-index: 999;
+    transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* NO RESULTS */
+  .no-results {
+    grid-column: 1/-1;
+    text-align: center;
+    padding: 80px 20px;
+    color: #aaa;
+    font-size: 1.1rem;
+  }
+  .no-results span { display: block; font-size: 3rem; margin-bottom: 12px; }
+
+  /* Print-friendly card for capture */
+  .card-for-capture {
+    position: fixed;
+    left: -9999px;
+    top: 0;
+    width: 420px;
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  @media (max-width: 600px) {
+    header { padding: 24px 20px 18px; }
+    .filters-wrapper { padding: 12px 20px; top: 115px; }
+    .grid-container { padding: 20px 16px 50px; grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🤖 Microsoft AI Cards 2025</h1>
+  <p>Casos de uso de Inteligencia Artificial · Haz clic en <strong>Copiar imagen</strong> para pegar en Miro</p>
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="Buscar tarjetas..." oninput="filterCards()">
+    <span class="count-badge" id="countBadge">79 tarjetas</span>
+  </div>
+</header>
+
+<div class="filters-wrapper">
+  <div class="filters" id="filters">
+    <button class="filter-btn active" data-cat="all" onclick="setFilter('all', this)">Todas</button>
+    <button class="filter-btn" data-cat="Gestión de la información" onclick="setFilter('Gestión de la información', this)">📋 Gestión de la información</button>
+    <button class="filter-btn" data-cat="Análisis de datos y predictivo" onclick="setFilter('Análisis de datos y predictivo', this)">📊 Análisis de datos y predictivo</button>
+    <button class="filter-btn" data-cat="Automatización de tareas" onclick="setFilter('Automatización de tareas', this)">⚙️ Automatización de tareas</button>
+    <button class="filter-btn" data-cat="Toma de decisiones" onclick="setFilter('Toma de decisiones', this)">💡 Toma de decisiones</button>
+    <button class="filter-btn" data-cat="Percepción visual" onclick="setFilter('Percepción visual', this)">👁️ Percepción visual</button>
+    <button class="filter-btn" data-cat="Procesamiento de texto" onclick="setFilter('Procesamiento de texto', this)">📝 Procesamiento de texto</button>
+    <button class="filter-btn" data-cat="Comunicación" onclick="setFilter('Comunicación', this)">💬 Comunicación</button>
+    <button class="filter-btn" data-cat="Reconocimiento de voz" onclick="setFilter('Reconocimiento de voz', this)">🎤 Reconocimiento de voz</button>
+    <button class="filter-btn" data-cat="Conciencia ambiental" onclick="setFilter('Conciencia ambiental', this)">🌿 Conciencia ambiental</button>
+    <button class="filter-btn" data-cat="Content creation" onclick="setFilter('Content creation', this)">✨ Content creation</button>
+    <button class="filter-btn" data-cat="Optimización de procesos" onclick="setFilter('Optimización de procesos', this)">🔧 Optimización de procesos</button>
+    <button class="filter-btn" data-cat="Navegación y control" onclick="setFilter('Navegación y control', this)">🗺️ Navegación y control</button>
+  </div>
+</div>
+
+<div class="grid-container" id="cardGrid"></div>
+<div class="toast" id="toast">✅ ¡Imagen copiada! Pégala en Miro con Ctrl+V</div>
+
+<script>
+const CATEGORY_COLORS = {
+  "Gestión de la información": "#0067B8",
+  "Análisis de datos y predictivo": "#0E7A7A",
+  "Automatización de tareas": "#3a3a3a",
+  "Toma de decisiones": "#5C3A1E",
+  "Percepción visual": "#4B2982",
+  "Procesamiento de texto": "#7A3C10",
+  "Comunicación": "#7A1D38",
+  "Reconocimiento de voz": "#5B2D8E",
+  "Conciencia ambiental": "#1B5E20",
+  "Content creation": "#6A2FA0",
+  "Optimización de procesos": "#1A3A7A",
+  "Navegación y control": "#7A5818"
+};
+const CATEGORY_ICONS = {
+  "Gestión de la información": "📋",
+  "Análisis de datos y predictivo": "📊",
+  "Automatización de tareas": "⚙️",
+  "Toma de decisiones": "💡",
+  "Percepción visual": "👁️",
+  "Procesamiento de texto": "📝",
+  "Comunicación": "💬",
+  "Reconocimiento de voz": "🎤",
+  "Conciencia ambiental": "🌿",
+  "Content creation": "✨",
+  "Optimización de procesos": "🔧",
+  "Navegación y control": "🗺️"
+};
+
+const CARDS = [
+  { cat: "Gestión de la información", title: "Extraer información", desc: "Utilice la IA para la extracción eficiente y rápida de datos clave en BBDD o almacenes sin clasificar, mejorando así la investigación.", ex: ["Legal y fiscal: La IA puede localizar rápidamente casos, leyes y reglamentos a partir de bases de datos legales.", "Investigación científica: La IA permite examinar rápidamente los artículos académicos y extraer hallazgos clave."], tools: ["Bing Search API", "Azure AI Search", "Azure AI Foundry", "Microsoft 365 Copilot", "Azure Machine Learning"] },
+  { cat: "Gestión de la información", title: "Recuperar información", desc: "Mejore la productividad mediante el uso de la IA para encontrar información relevante.", ex: ["Comercio electrónico: Analice el comportamiento y las preferencias de los usuarios para ofrecer recomendaciones personalizadas.", "Aprendizaje: Ayude a los estudiantes a encontrar información específica para aprender y estudiar un concepto."], tools: ["Bing Search API", "Azure AI Search", "Azure Machine Learning", "Sharepoint Premium", "Microsoft 365 Copilot"] },
+  { cat: "Gestión de la información", title: "Organizar datos", desc: "Utilice la IA para organizar datos de manera eficiente, mejorando el análisis y las decisiones.", ex: ["Atención médica: Clasifique datos de pacientes por síntomas y diagnóstico para ayudar en la investigación.", "Marketing: Identifique y agrupe a los clientes para dirigir acciones de marketing de manera efectiva."], tools: ["Azure AI Document Intelligence", "Azure AI Search", "Azure Machine Learning", "Sharepoint Premium"] },
+  { cat: "Gestión de la información", title: "Descubrir patrones", desc: "Aproveche la IA para identificar patrones en datos, y así tener datos para tomar buenas decisiones.", ex: ["Marketing: Emplee la IA para agrupar a los clientes por compras, demografía y preferencias para marketing dirigido.", "Redes sociales: Utilice la IA para identificar y agrupar sentimientos o temas de tendencia."], tools: ["Azure Machine Learning", "Azure AI Foundry"] },
+  { cat: "Gestión de la información", title: "Estructurar datos sin procesar", desc: "Aproveche la IA para transformar datos sin formato y facilitar el análisis y la extracción de información.", ex: ["Minería de texto: Convierta texto de redes sociales, emails o reseñas en datos para análisis de sentimiento.", "Atención médica: Organice los datos de pacientes en registros estructurados."], tools: ["Azure AI Document Intelligence", "Azure Machine Learning", "Azure AI Foundry"] },
+  { cat: "Análisis de datos y predictivo", title: "Obtener información sobre el mercado", desc: "Utilice la IA para comprender las tendencias del mercado, pronosticar y evaluar el comportamiento de la competencia.", ex: ["Venta minorista: Analice los puntos de datos para comprender las tendencias del mercado.", "Marketing: Realice un seguimiento de la huella digital de la competencia."], tools: ["Azure AI Foundry", "Azure Machine Learning", "Power BI", "Bing Search API", "Azure Maps", "Azure AI Language"] },
+  { cat: "Análisis de datos y predictivo", title: "Visualizar datos", desc: "Aproveche la IA para visualizar e interpretar automáticamente las relaciones de datos.", ex: ["Ventas: Utilice la IA para generar imágenes e informes, identificando las tendencias de los clientes.", "Análisis empresarial: Emplee la IA para obtener informes de rendimiento rápidos."], tools: ["Microsoft Fabric", "Azure AI Foundry", "Azure Machine Learning", "Microsoft 365 Copilot for Sales"] },
+  { cat: "Análisis de datos y predictivo", title: "Analizar sentimientos", desc: "Aproveche la IA para detectar y analizar el sentimiento en el texto y las imágenes.", ex: ["Servicio de atención al cliente: Mida el sentimiento de los clientes a partir de comentarios o reseñas.", "Marketing: Analice los comentarios de las redes sociales para evaluar el sentimiento del público."], tools: ["Azure AI Language", "Azure Machine Learning", "Azure AI Foundry", "Azure AI Custom Vision", "Power Platform: AI Builder"] },
+  { cat: "Análisis de datos y predictivo", title: "Identificar patrones de datos", desc: "Utilice la IA para detectar patrones, conexiones y asociación en sus datos.", ex: ["Transporte: Analice los datos de tráfico con IA para identificar las congestiones.", "Cuidado de la salud: Use la IA para detectar signos tempranos de enfermedades como el cáncer o el Alzheimer."], tools: ["Azure Machine Learning", "Copilot for Power BI", "Microsoft Fabric", "Azure AI Search"] },
+  { cat: "Análisis de datos y predictivo", title: "Detectar anomalías", desc: "Utilice la IA para identificar patrones inusuales en flujos de datos o datos de imágenes.", ex: ["Banca: Detecte actividades sospechosas con tarjetas de crédito que puedan indicar fraude.", "Ciberseguridad: Detecte patrones de tráfico inusuales para detectar posibles ataques."], tools: ["Azure Machine Learning", "Azure AI Custom Vision", "Azure Sentinel"] },
+  { cat: "Análisis de datos y predictivo", title: "Comprender a los clientes", desc: "Obtenga información sobre el comportamiento de los clientes, prediga sus necesidades y adapte las soluciones de forma eficaz.", ex: ["Venta al por menor: Sugiera productos basados en las compras anteriores de un cliente.", "Marketing: Personalice las campañas en función de las interacciones de los clientes con la marca."], tools: ["Azure Machine Learning", "Dynamics 365 Customer Insights", "Azure AI Foundry", "Microsoft Fabric"] },
+  { cat: "Análisis de datos y predictivo", title: "Predecir el riesgo o el fraude", desc: "Utilice la IA para detectar actividades sospechosas y predecir posibles amenazas en tiempo real.", ex: ["Banca: Identifique patrones sospechosos en las transacciones para detectar posibles fraudes.", "Ciberseguridad: Prediga las amenazas en tiempo real para evitar filtraciones de datos."], tools: ["Azure AI Foundry", "Microsoft Fabric", "Dynamics 365 Fraud Protection", "Azure Sentinel", "Azure Machine Learning"] },
+  { cat: "Análisis de datos y predictivo", title: "Pronosticar eventos y resultados", desc: "Utilice la IA para predecir escenarios y resultados futuros en función de datos históricos.", ex: ["Gestión de proyectos: Estime el tiempo de finalización del proyecto en función de los datos de rendimiento.", "Finanzas: Predecir las tendencias del mercado para dar forma a las estrategias de inversión."], tools: ["Azure Machine Learning", "Microsoft Fabric"] },
+  { cat: "Análisis de datos y predictivo", title: "Predecir la pérdida de clientes", desc: "Utilice la IA para anticipar la pérdida de clientes y responder de forma proactiva para retenerlos.", ex: ["Servicios de suscripción: Prediga posibles cancelaciones en función de los patrones de uso.", "Marketing: Ofrezca incentivos personalizados a los clientes en riesgo de abandono."], tools: ["Azure Machine Learning", "Microsoft Fabric", "Dynamics 365 Customer Insights"] },
+  { cat: "Análisis de datos y predictivo", title: "Predecir y planificar la demanda", desc: "Utilice la IA para analizar datos de ventas, identificar patrones y pronosticar la demanda con precisión.", ex: ["Ventas: Analice los datos históricos de ventas para identificar patrones y estacionalidad.", "Gestión de inventario: Planifique el inventario en función de la demanda prevista."], tools: ["Azure Machine Learning", "Microsoft Fabric", "Dynamics 365 Supply Chain Management", "Azure AI Foundry"] },
+  { cat: "Análisis de datos y predictivo", title: "Simplificar el análisis de datos", desc: "Utilice la IA para crear consultas de datos y paneles de control a través del lenguaje natural.", ex: ["Ventas: Genere expresiones para el análisis de tendencias describiendo el objetivo analítico.", "Servicio de atención al cliente: Cree un panel que resuma los comentarios de los clientes."], tools: ["Copilot for Power BI", "Azure AI Language", "Azure AI Foundry"] },
+  { cat: "Automatización de tareas", title: "Ayudar con las tareas de administración", desc: "Utilice la IA para automatizar tareas de oficina repetitivas y que requieren mucho tiempo.", ex: ["Finanzas: Automatice la entrada de datos y la generación de informes para aumentar la eficiencia.", "RRHH: Programe reuniones de forma inteligente en función de la disponibilidad de todos."], tools: ["Microsoft Copilot Studio", "Microsoft 365 Copilot", "Microsoft 365 Agents SDK"] },
+  { cat: "Automatización de tareas", title: "Simplificar las tareas domésticas", desc: "Utilice la IA para automatizar y simplificar las tareas domésticas cotidianas.", ex: ["Hogar inteligente: Controle luces, termostatos y cerraduras a través de comandos de voz.", "Gestión de energía: Supervise y regule el uso de energía de los electrodomésticos."], tools: ["Azure AI Foundry", "Microsoft 365 Agents SDK", "Microsoft Copilot Studio", "Power Platform: AI Builder"] },
+  { cat: "Automatización de tareas", title: "Ayudar con las tareas personales", desc: "Utilice la IA para ayudar con las tareas personales diarias y la gestión de la salud.", ex: ["Salud y estado físico: Obtenga recomendaciones personalizadas de acondicionamiento físico.", "Recordatorios personales: Establezca recordatorios para citas, ingesta de medicamentos o pagos."], tools: ["Azure AI Foundry", "Microsoft 365 Copilot"] },
+  { cat: "Automatización de tareas", title: "Crear flujos de trabajo", desc: "Utilice la IA para crear los pasos de un flujo de trabajo, mejorando la eficiencia.", ex: ["Finanzas: Automatice los procesos de aprobación de gastos permitiendo que la IA interprete oraciones descriptivas.", "Servicio de atención al cliente: Agilice las respuestas generando flujos de automatización."], tools: ["Microsoft Copilot Studio", "Azure AI Language", "Microsoft 365 Copilot", "Microsoft 365 Agents SDK"] },
+  { cat: "Toma de decisiones", title: "Refinar procesos", desc: "Aproveche la capacidad de la IA para aprender de las experiencias pasadas y mejorar acciones.", ex: ["Fabricación: Utilice la IA para el mantenimiento predictivo, minimice el tiempo de inactividad.", "Educación: Emplee la IA para adaptarse a los estilos de aprendizaje de los estudiantes."], tools: ["Azure Machine Learning", "Azure AI Foundry"] },
+  { cat: "Toma de decisiones", title: "Optimizar la estrategia", desc: "Utilice la IA para predecir y ejecutar estrategias proactivas, optimizando y aumentando la eficiencia.", ex: ["Ventas y marketing: Prediga la estrategia óptima y el enfoque de ventas individual.", "Servicio de atención al cliente: Utilice la IA para sugerir la mejor respuesta a las consultas."], tools: ["Microsoft 365 Copilot for Sales", "Microsoft 365 Copilot for Service", "Azure Machine Learning"] },
+  { cat: "Toma de decisiones", title: "Resolver problemas complejos", desc: "Utilice la IA para analizar datos, pronosticar resultados y proporcionar soluciones optimizadas.", ex: ["Cadena de suministro: Mejore la logística y la gestión del inventario mediante la predicción.", "Ciberseguridad: Emplee la IA para detectar amenazas de seguridad y estrategias de defensa."], tools: ["Azure Machine Learning", "Azure AI Foundry", "Dynamics 365 Supply Chain Management"] },
+  { cat: "Toma de decisiones", title: "Detectar anomalías puntuales", desc: "Aproveche la IA para encontrar patrones inusuales y detectar problemas tempranamente.", ex: ["Fabricación: Supervise los datos de los equipos para detectar anomalías y permitir mantenimiento proactivo.", "Cuidado de la salud: Detecte anomalías en los datos de salud del paciente."], tools: ["Azure Machine Learning", "Azure AI Foundry"] },
+  { cat: "Toma de decisiones", title: "Moderar contenido", desc: "Utilice la IA para detectar y filtrar contenidos inapropiados, garantizando un entorno digital seguro.", ex: ["Comercio electrónico: Revise los listados de productos y reseñas en busca de contenido fraudulento.", "Redes sociales: Filtre el lenguaje, las imágenes y los videos ofensivos."], tools: ["Azure AI Foundry", "Azure AI Content Safety", "Azure AI Custom Vision", "Azure AI Vision"] },
+  { cat: "Toma de decisiones", title: "Mejorar las decisiones", desc: "Utilice la IA para ayudar en la toma de decisiones, optimizar procesos y predecir resultados.", ex: ["Venta al por menor: Prediga las tendencias de ventas y optimice la gestión de inventario.", "Cuidado de la salud: Ayude a tomar decisiones clínicas prediciendo resultados de pacientes."], tools: ["Azure AI Foundry", "Azure Machine Learning", "Dynamics 365 Customer Insights"] },
+  { cat: "Toma de decisiones", title: "Personalizar el contenido", desc: "Aproveche la IA para generar sugerencias personalizadas, impulsando la participación y la experiencia del cliente.", ex: ["Comercio electrónico: Personalice sugerencias de productos según el historial del usuario.", "Servicios de streaming: Ofrezca recomendaciones personalizadas de contenido."], tools: ["Azure Machine Learning", "Dynamics 365 Customer Insights", "Azure AI Foundry"] },
+  { cat: "Toma de decisiones", title: "Impulsar las ventas con información", desc: "Aproveche los datos de CRM con IA para mejorar las estrategias de ventas y la relación con los clientes.", ex: ["Marketing: Redacte correos electrónicos de ventas personalizados utilizando datos.", "Ventas: Resuma las reuniones con los clientes y actualice automáticamente los registros."], tools: ["Dynamics 365 Sales", "Microsoft 365 Copilot for Sales", "Microsoft 365 Copilot for Service", "Dynamics 365 Customer Insights"] },
+  { cat: "Toma de decisiones", title: "Agilizar los procesos financieros", desc: "Utilice la IA para automatizar las tareas financieras, mejorando la precisión y la eficiencia.", ex: ["Comercio electrónico: Genere automáticamente descripciones detalladas de productos.", "Banca: Evalúe los riesgos crediticios mediante el análisis de los datos financieros."], tools: ["Dynamics 365 Finance & Operations", "Azure AI Language"] },
+  { cat: "Percepción visual", title: "Reconocer y comprender formas", desc: "Utilice la IA para extraer datos de diversos formularios, como recibos, facturas y documentos.", ex: ["Texto escrito a mano: La IA puede identificar el texto escrito a mano junto con el texto impreso.", "Modelos personalizados: Entrene modelos de IA personalizados para reconocer formularios específicos."], tools: ["Azure AI Foundry", "Azure AI Document Intelligence", "Power Platform: AI Builder", "Azure AI Content Understanding"] },
+  { cat: "Percepción visual", title: "Identificar objetos", desc: "Utilice la IA para crear modelos de reconocimiento de imágenes personalizados para necesidades específicas.", ex: ["Accesibilidad: Ayudar a los usuarios con discapacidad visual con descripciones de entornos.", "Venta al por menor: Identifique y catalogue automáticamente los productos en imágenes."], tools: ["Azure AI Foundry", "Azure AI Vision", "Azure Machine Learning", "Azure AI Content Understanding"] },
+  { cat: "Percepción visual", title: "Convertir imágenes en texto", desc: "Utilice la IA para transformar varios tipos de documentos en datos editables y consultables.", ex: ["Administración: Convierta los documentos impresos en texto digital para facilitar la búsqueda.", "Educación: Transformar los libros de texto impresos en formato digital."], tools: ["Azure AI Vision", "Power Platform: AI Builder", "Bing Search API"] },
+  { cat: "Percepción visual", title: "Identificar rostros", desc: "Utilice la IA para verificar la identidad comparando patrones faciales.", ex: ["Sistemas de seguridad: Mejore la seguridad al permitir que los sistemas identifiquen a personas autorizadas.", "Redes sociales: Permite el etiquetado automático de personas en plataformas."], tools: ["Azure AI Face service", "Azure AI Foundry", "Azure AI Vision"] },
+  { cat: "Percepción visual", title: "Comprender los entornos", desc: "Utilice la IA para interpretar relaciones, patrones y tendencias entre ubicaciones.", ex: ["Venta al por menor: Analice los movimientos e interacciones de los clientes en la tienda.", "Planificación urbana: Optimice la infraestructura analizando datos espaciales."], tools: ["Azure Maps", "Azure Digital Twins", "Azure AI Vision", "Azure AI Foundry"] },
+  { cat: "Percepción visual", title: "Analizar imágenes", desc: "Utilice la IA para comprender, interpretar y obtener información de los datos visuales.", ex: ["Agricultura: Ayude a los agricultores a monitorear cultivos mediante el análisis de imágenes de drones.", "Control de tráfico: Gestione el tráfico analizando imágenes de carreteras en tiempo real."], tools: ["Azure AI Vision", "Azure AI Foundry", "Azure Machine Learning", "Bing Search API", "Azure AI Content Understanding"] },
+  { cat: "Percepción visual", title: "Categorizar imágenes", desc: "Utilice la IA para etiquetar imágenes según su contenido, simplificando la gestión.", ex: ["Gestión de activos digitales: Simplifique la gestión de bibliotecas de imágenes.", "Comercio electrónico: Mejore la experiencia del cliente etiquetando imágenes de productos."], tools: ["Azure AI Vision", "Azure AI Foundry", "Azure Machine Learning", "Azure AI Content Understanding"] },
+  { cat: "Percepción visual", title: "Crear leyendas de imágenes", desc: "Utilice la IA para generar descripciones textuales de imágenes, mejorando la comprensión sin percepción visual.", ex: ["Accesibilidad: Mejore la accesibilidad para usuarios con discapacidad visual.", "Educación: Ayude al aprendizaje proporcionando subtítulos detallados para imágenes educativas."], tools: ["Azure AI Vision", "Azure AI Foundry"] },
+  { cat: "Percepción visual", title: "Generar metadatos de imagen", desc: "Utilice la IA para crear datos estructurados sobre imágenes, mejorando la capacidad de búsqueda y gestión.", ex: ["Archivos digitales: Facilite la búsqueda en archivos de imágenes grandes.", "Fotografía: Ayude a los fotógrafos a gestionar sus portafolios."], tools: ["Azure AI Vision", "Azure AI Foundry", "Azure Machine Learning"] },
+  { cat: "Procesamiento de texto", title: "Analizar la emoción y el sentimiento", desc: "Analice el sentimiento de los usuarios desde texto, mejorando servicios e imagen.", ex: ["Atención al cliente: Analice comentarios de clientes con IA para conocerles y mejorar la relación.", "Investigación de mercado: Comprenda a los clientes a partir de redes sociales o reseñas."], tools: ["Azure AI Language", "Azure AI Foundry", "Microsoft Copilot Studio", "Microsoft 365 Agents SDK", "Azure Machine Learning"] },
+  { cat: "Procesamiento de texto", title: "Generar texto contextual", desc: "Utilice la IA para generar texto con contexto relevante y personalizado, mejorando la experiencia del usuario.", ex: ["Creación de contenido: Cree borradores para artículos, blogs o publicaciones con IA.", "Composición de correo electrónico: Sugiera respuestas o borradores de correos con IA."], tools: ["Azure AI Language", "Azure AI Foundry", "Microsoft Copilot Studio", "Microsoft 365 Agents SDK", "Microsoft 365 Copilot"] },
+  { cat: "Procesamiento de texto", title: "Resumir texto", desc: "Utilice la IA para extraer puntos clave de texto, facilitando la comprensión y recuperación de información.", ex: ["Informes empresariales: Resuma informes extensos en información clave con IA.", "News Digest: Resuma artículos de noticias en puntos clave."], tools: ["Azure AI Language", "Azure AI Foundry", "Microsoft Copilot Studio", "Microsoft 365 Agents SDK", "Microsoft Teams Premium"] },
+  { cat: "Procesamiento de texto", title: "Traducir texto", desc: "Utilice la IA para traducción multilingüe, facilitando la comunicación global.", ex: ["Negocios internacionales: Traduzca documentos o correos electrónicos al instante.", "Educación: Traduzca materiales educativos con IA."], tools: ["Azure AI Translator", "Azure AI Foundry", "Microsoft Copilot Studio", "Microsoft Teams Premium"] },
+  { cat: "Comunicación", title: "Entablar conversaciones naturales", desc: "Utilice la IA para facilitar conversaciones naturales, mejorando la experiencia del usuario.", ex: ["Atención al cliente: Comprenda y responda a las consultas de los usuarios en lenguaje natural.", "Asistentes de voz: Participe en interacciones basadas en voz para operaciones manos libres."], tools: ["Azure AI Bot Service", "Azure AI Foundry", "Azure AI Translator", "Microsoft Copilot Studio", "Microsoft 365 Agents SDK"] },
+  { cat: "Comunicación", title: "Convertir texto en voz", desc: "Utilice la IA para transformar el texto en voz realista, mejorando la accesibilidad.", ex: ["Accesibilidad: Lea artículos, libros o documentos con IA para usuarios con discapacidad visual.", "Asistentes de voz: Proporcione respuestas o instrucciones basadas en voz."], tools: ["Azure AI Language", "Azure AI Foundry"] },
+  { cat: "Comunicación", title: "Automatizar las respuestas", desc: "Atienda rápidamente las consultas con respuestas instantáneas y precisas.", ex: ["Venta al por menor: Gestione las consultas de los clientes sobre los productos a través de un chatbot.", "Viajes: Responda a las consultas de los huéspedes del aeropuerto."], tools: ["Azure AI Search", "Azure AI Foundry", "Azure AI Bot Service", "Microsoft Copilot Studio", "Microsoft 365 Agents SDK"] },
+  { cat: "Comunicación", title: "Traducir la voz al instante", desc: "Habilite la traducción instantánea del lenguaje hablado para una comunicación fluida.", ex: ["Atención al cliente: Proporcione traducción en tiempo real en interacciones multilingües.", "Viajes y Turismo: Facilite la comunicación para los viajeros."], tools: ["Azure AI Foundry", "Azure AI Language", "Microsoft 365 Copilot"] },
+  { cat: "Comunicación", title: "Comunicar a través de un avatar", desc: "Crea experiencias atractivas con avatares de audio y visuales para juegos inmersivos.", ex: ["Industria del juego: Mejora la inmersión del usuario con personajes de voz únicos.", "Asistentes virtuales: Mejore la participación del usuario con voces realistas y expresivas."], tools: ["Azure AI Foundry"] },
+  { cat: "Comunicación", title: "Comprender la intención del usuario", desc: "Interprete el lenguaje humano para identificar las intenciones y el contexto específicos del usuario.", ex: ["Servicio al cliente: Comprenda las solicitudes de los clientes y brinde soporte preciso.", "Chatbots: Permita que los chatbots comprendan las consultas y proporcionen respuestas relevantes."], tools: ["Azure AI Language", "Azure AI Bot Service", "Azure AI Foundry", "Microsoft 365 Agents SDK", "Microsoft Copilot Studio"] },
+  { cat: "Reconocimiento de voz", title: "Convertir voz en texto", desc: "Transcriba el lenguaje hablado a texto con IA y permita un uso posterior basado en texto.", ex: ["Servicios de transcripción: Automatice la transcripción de entrevistas, reuniones o conferencias.", "Asistentes de voz: Convierta los comandos de voz en texto para su procesamiento."], tools: ["Azure AI Foundry"] },
+  { cat: "Reconocimiento de voz", title: "Identificar voces", desc: "Utilice características de voz únicas para mejorar la seguridad y la personalización.", ex: ["Servicio al cliente: Identifique a las personas que llaman para interacciones personalizadas.", "Dispositivos domésticos inteligentes: Personalice la experiencia del usuario reconociendo voces."], tools: ["Azure AI Foundry"] },
+  { cat: "Reconocimiento de voz", title: "Activar con palabra clave", desc: "Personalice la activación de asistentes de IA o dispositivos IoT utilizando palabras clave específicas.", ex: ["Asistentes de IA: Permite a los usuarios activar asistentes con eslóganes preferidos.", "Industria automotriz: Mejore la experiencia de conducción con comandos de voz personalizados."], tools: ["Azure IoT Edge", "Azure AI Foundry", "Azure AI Language"] },
+  { cat: "Reconocimiento de voz", title: "Habilitar comandos de voz", desc: "Interactúe con dispositivos o aplicaciones con manos libres para mayor comodidad y accesibilidad.", ex: ["Industria de la salud: Ayude a los profesionales médicos a acceder a información con manos libres.", "Electrodomésticos inteligentes: Controle electrodomésticos a través de comandos de voz."], tools: ["Azure AI Language", "Azure AI Foundry"] },
+  { cat: "Reconocimiento de voz", title: "Comprender el contexto especial", desc: "Adapte la síntesis y el reconocimiento de voz a contextos, acentos o sectores específicos.", ex: ["Telecomunicaciones: Capacite a los asistentes de voz para que comprendan jerga específica.", "Industria de la salud: Permita que las aplicaciones médicas comprendan terminologías médicas."], tools: ["Azure AI Foundry", "Azure AI Language"] },
+  { cat: "Reconocimiento de voz", title: "Imitar voces específicas", desc: "Cree un discurso sintetizado y realista que refleje las características vocales individuales.", ex: ["Industria del entretenimiento: Crea voces en off realistas para personajes animados.", "Accesibilidad: Desarrolle tecnologías de asistencia que hablen en voces familiares."], tools: ["Azure AI Foundry", "Azure AI Language"] },
+  { cat: "Conciencia ambiental", title: "Interpretar el tacto para el control", desc: "Habilite el control intuitivo a través de interacciones táctiles.", ex: ["Sector tecnológico: Navegación por interfaces de teléfonos inteligentes mediante gestos táctiles.", "Sector del diseño: Dibujar o anotar en dispositivos táctiles para trabajos creativos."], tools: ["Microsoft Surface", "Azure AI Custom Vision"] },
+  { cat: "Conciencia ambiental", title: "Comprender los sabores y los gustos", desc: "Cree y prediga perfiles de sabor en función de las compras de los usuarios y las nuevas recetas.", ex: ["Venta al por menor: Cree perfiles de sabor personalizados basados en compras de alimentos.", "Industria alimentaria: Prediga los perfiles de sabor óptimos para nuevas recetas."], tools: ["Azure Machine Learning", "Azure AI Foundry", "Microsoft Fabric"] },
+  { cat: "Conciencia ambiental", title: "Predicción de propiedades químicas", desc: "Pronostique el olor o detecte peligros en función de los perfiles químicos.", ex: ["Industria química: Mejore el olor del suavizante de telas con combinaciones químicas óptimas.", "Seguridad y protección: Identifique los peligros en función de perfiles químicos únicos."], tools: ["Azure Machine Learning", "Azure AI Foundry", "Microsoft Fabric"] },
+  { cat: "Conciencia ambiental", title: "Navegar de forma inteligente con la detección", desc: "Detecte objetos y entornos para una navegación avanzada.", ex: ["Robótica: Reconozca objetos y obstáculos para una navegación robótica segura.", "Venta al por menor: Comprenda el entorno para proporcionar recomendaciones de productos."], tools: ["Azure Machine Learning", "Azure AI Vision", "Azure Spatial Anchors"] },
+  { cat: "Conciencia ambiental", title: "Detección de movimiento", desc: "Utilice la detección de movimiento para mejorar la interacción y la supervisión.", ex: ["Deportes: Supervise y analice los movimientos de los atletas para mejorar el rendimiento.", "Seguridad: Detecte movimientos inusuales para mejorar la seguridad y la vigilancia."], tools: ["Azure Machine Learning", "Azure IoT Edge", "Azure AI Foundry"] },
+  { cat: "Content creation", title: "Generar imágenes a partir de texto", desc: "Cree imágenes únicas a partir de descripciones textuales utilizando IA.", ex: ["Entretenimiento: Cree personajes y escenas únicos para películas o juegos a partir de descripciones.", "Publicidad: Genere elementos visuales para campañas publicitarias."], tools: ["Azure AI Foundry", "Microsoft Designer", "Microsoft 365 Copilot", "Azure AI Content Understanding"] },
+  { cat: "Content creation", title: "Generar o mejorar texto", desc: "Implemente comprensión avanzada del lenguaje natural para interacciones más sofisticadas.", ex: ["Creación de contenido: Genere texto de alta calidad para blogs, artículos o redes sociales.", "Análisis de datos: Extraiga información de grandes volúmenes de datos de texto."], tools: ["Azure AI Foundry", "Azure AI Language", "Microsoft 365 Copilot"] },
+  { cat: "Content creation", title: "Generar datos sintéticos", desc: "Cree datos sintéticos que imiten datos reales para entrenar modelos sin comprometer la privacidad.", ex: ["Finanzas: Simule escenarios financieros para probar modelos y mejorar la gestión de riesgos.", "Venta al por menor: Genere datos sintéticos sobre el comportamiento de los clientes."], tools: ["Azure AI Foundry", "Azure Machine Learning", "Microsoft Fabric"] },
+  { cat: "Content creation", title: "Personalizar el marketing", desc: "Utilice la IA para adaptar campañas de marketing analizando datos de clientes y prediciendo estrategias óptimas.", ex: ["Campañas dirigidas: Segmente a los clientes según comportamiento y preferencias.", "Mejora del contenido: Aproveche la IA para sugerir mejoras en marketing."], tools: ["Azure AI Search", "Azure Machine Learning", "Dynamics 365 Customer Insights"] },
+  { cat: "Content creation", title: "Crear páginas web dinámicas", desc: "Utilice la IA para generar texto, formularios y diseños para páginas web, simplificando el desarrollo.", ex: ["Creación de formularios: Utilice la IA para generar automáticamente formularios detallados.", "Diseños dinámicos: Cree diseños de página web dinámicos para un catálogo de productos."], tools: ["Power Platform: Power Pages", "Azure AI Language", "GitHub Copilot"] },
+  { cat: "Optimización de procesos", title: "Optimizar la investigación y el desarrollo", desc: "Optimice los procesos de investigación y desarrollo a través del análisis inteligente de IA.", ex: ["Eficiencia del laboratorio: Automatice y optimice los procesos de laboratorio.", "Predicción del éxito del producto: Prediga el éxito de los nuevos desarrollos."], tools: ["Azure Machine Learning", "Azure AI Foundry", "Microsoft Fabric", "Microsoft 365 Agents SDK"] },
+  { cat: "Optimización de procesos", title: "Ajustar precios", desc: "Utilice la IA para optimizar los precios y mejorar la rentabilidad.", ex: ["Ajustes en tiempo real: Ajuste los precios en función de la demanda del mercado.", "Predicción de precios: Prediga el precio óptimo para un nuevo producto o servicio."], tools: ["Azure Machine Learning", "Microsoft Fabric", "Dynamics 365 Finance & Operations", "Microsoft 365 Agents SDK"] },
+  { cat: "Optimización de procesos", title: "Mejorar el enrutamiento", desc: "Aproveche la IA para optimizar de manera eficiente las rutas, la logística y las cadenas de suministro.", ex: ["Optimización de la entrega: Determine las rutas de entrega más eficientes.", "Gestión de inventario: Optimice la gestión en función de la previsión de la demanda."], tools: ["Azure Maps", "Microsoft 365 Copilot for Service", "Dynamics 365 Supply Chain Management", "Azure AI Foundry"] },
+  { cat: "Optimización de procesos", title: "Mejorar la agricultura", desc: "Utilice la IA para optimizar la agricultura y mejorar la eficiencia.", ex: ["Analice datos del suelo y clima para un crecimiento óptimo de los cultivos.", "Monitoreo de cultivos: Monitoree los cultivos utilizando cámaras y sensores."], tools: ["Azure Machine Learning", "Azure AI Foundry", "Microsoft Fabric", "Azure IoT Operations", "Dynamics 365 Supply Chain Management"] },
+  { cat: "Optimización de procesos", title: "Mejorar la producción", desc: "Utilice la IA para optimizar la producción y el almacenamiento y mejorar la eficiencia.", ex: ["Predicción de mantenimiento: Prediga las necesidades de mantenimiento de la maquinaria.", "Previsión de la demanda: Prediga la demanda para optimizar la producción."], tools: ["Azure Machine Learning", "Azure AI Foundry", "Microsoft Fabric", "Azure IoT Operations", "Dynamics 365 Supply Chain Management"] },
+  { cat: "Optimización de procesos", title: "Controlar la calidad y el mantenimiento", desc: "Utilice la IA para mejorar el control de calidad y el mantenimiento predictivo.", ex: ["Detección de defectos en tiempo real: Identifique los defectos del producto en tiempo real.", "Mejora de estándares: Analice datos históricos para mejorar el control de calidad."], tools: ["Azure Machine Learning", "Dynamics 365 Field Service", "Azure AI Vision", "Microsoft 365 Agents SDK", "Azure IoT Edge"] },
+  { cat: "Optimización de procesos", title: "Gestionar sistemas complejos", desc: "Utilice la IA para gestionar de forma eficiente ciudades, países y grandes fábricas.", ex: ["Optimización del tráfico: Analice los datos de tráfico para reducir la congestión.", "Gestión de recursos: Utilice la IA para gestionar recursos nacionales y servicios públicos."], tools: ["Azure Machine Learning", "Azure Digital Twins", "Dynamics 365 Supply Chain Management", "Microsoft 365 Agents SDK"] },
+  { cat: "Optimización de procesos", title: "Detectar daños, predecir fallos", desc: "Aproveche la IA para la detección de daños y el mantenimiento predictivo.", ex: ["Detección de daños: Detecte signos de daños en la maquinaria para reparaciones oportunas.", "Mantenimiento predictivo: Prediga las necesidades de mantenimiento para evitar averías."], tools: ["Azure Machine Learning", "Dynamics 365 Field Service", "Azure IoT Operations"] },
+  { cat: "Optimización de procesos", title: "Optimizar los flujos de trabajo de ventas", desc: "Utilice la IA para obtener información predictiva y automatizar flujos de trabajo de ventas.", ex: ["Puntuación de clientes potenciales: Utilice la IA para evaluar datos y priorizar clientes potenciales.", "Seguimientos personalizados: Sugiera acciones personalizadas mejorando las ventas."], tools: ["Azure Machine Learning", "Microsoft Fabric", "Microsoft 365 Copilot for Sales"] },
+  { cat: "Optimización de procesos", title: "Optimizar el servicio de campo", desc: "Aumente la productividad de los técnicos y simplifique la gestión de órdenes de trabajo.", ex: ["Servicio de campo: Los técnicos reciben puntos clave resumidos de las órdenes de trabajo.", "Gestión: Programe y gestione eficazmente las órdenes de trabajo."], tools: ["Dynamics 365 Field Service", "Azure AI Language", "Azure AI Foundry"] },
+  { cat: "Optimización de procesos", title: "Simplificar el desarrollo de aplicaciones", desc: "Acelere el desarrollo transformando el lenguaje natural en componentes funcionales de la aplicación.", ex: ["RRHH: Cree aplicaciones de incorporación de empleados describiendo la funcionalidad deseada.", "Venta al por menor: Desarrolle aplicaciones convirtiendo bocetos en prototipos funcionales."], tools: ["Power Platform: Power Apps", "GitHub Copilot"] },
+  { cat: "Navegación y control", title: "Automatizar las operaciones domésticas", desc: "Domótica y robótica controladas por IA.", ex: ["Iluminación y temperatura: Controle la iluminación en función de las preferencias del usuario.", "Limpieza: Opere robots de limpieza del hogar."], tools: ["Azure IoT Operations", "Azure Digital Twins", "Azure AI Foundry"] },
+  { cat: "Navegación y control", title: "Interacción humano-robot", desc: "Utilice la IA para impulsar robots que interactúen o colaboren de forma segura con las personas.", ex: ["Servicio al cliente: Opere un robot que pueda comprender y responder a consultas.", "Fabricación: Programe un robot colaborativo para trabajar junto a los humanos."], tools: ["Azure IoT Operations", "Azure Digital Twins", "Azure AI Foundry"] },
+  { cat: "Navegación y control", title: "Automatizar el cumplimiento", desc: "Utilice la IA para impulsar sistemas de almacenes, controlando robots para un cumplimiento eficiente.", ex: ["Almacén: Automatice la preparación de pedidos con robots que navegan eficientemente.", "Centro de cumplimiento: Opere robots para clasificar, empaquetar y enviar productos."], tools: ["Azure IoT Operations", "Azure Digital Twins", "Azure AI Foundry", "Dynamics 365 Supply Chain Management"] },
+  { cat: "Navegación y control", title: "Navegar", desc: "Guíe a personas y vehículos para navegar de forma autónoma con IA.", ex: ["Respuesta a desastres: Opere un robot para navegar a través de un sitio de desastre.", "Agricultura: Conduzca un vehículo que pueda navegar de forma autónoma por una granja."], tools: ["Azure IoT Operations", "Azure Digital Twins", "Azure AI Foundry", "Azure IoT Edge", "Azure Maps"] }
+];
+
+let currentFilter = "all";
+
+function getCatColor(cat) { return CATEGORY_COLORS[cat] || "#0067B8"; }
+function getCatIcon(cat) { return CATEGORY_ICONS[cat] || "🤖"; }
+
+function buildCards() {
+  const grid = document.getElementById("cardGrid");
+  grid.innerHTML = "";
+  let visible = 0;
+  const search = document.getElementById("searchInput").value.toLowerCase();
+
+  CARDS.forEach((card, i) => {
+    const catMatch = currentFilter === "all" || card.cat === currentFilter;
+    const searchMatch = !search || card.title.toLowerCase().includes(search) || card.cat.toLowerCase().includes(search) || card.desc.toLowerCase().includes(search);
+    const show = catMatch && searchMatch;
+    if (show) visible++;
+
+    const color = getCatColor(card.cat);
+    const icon = getCatIcon(card.cat);
+    const exList = card.ex.map(e => `<li>${e}</li>`).join("");
+    const toolTags = card.tools.map(t => `<span class="tool-tag">${t}</span>`).join("");
+
+    const el = document.createElement("div");
+    el.className = "card" + (show ? "" : " hidden");
+    el.dataset.index = i;
+    el.innerHTML = `
+      <div class="card-header" style="background: linear-gradient(145deg, ${color}ee, ${color}cc);">
+        <span class="cat-icon">${icon}</span>
+        <span class="card-category">${card.cat}</span>
+        <div class="card-title">${card.title}</div>
+      </div>
+      <div class="card-body">
+        <div>
+          <div class="card-section-label">Descripción</div>
+          <div class="card-desc">${card.desc}</div>
+        </div>
+        <div>
+          <div class="card-section-label">Ejemplos</div>
+          <ul class="card-examples">${exList}</ul>
+        </div>
+      </div>
+      <div class="card-tools">${toolTags}</div>
+      <div class="card-actions">
+        <button class="copy-btn" onclick="copyCard(${i}, this)">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copiar imagen
+        </button>
+      </div>
+    `;
+    grid.appendChild(el);
+  });
+
+  // No results
+  if (visible === 0) {
+    grid.innerHTML = `<div class="no-results"><span>🔍</span>No se encontraron tarjetas</div>`;
+  }
+  document.getElementById("countBadge").textContent = `${visible} tarjeta${visible !== 1 ? "s" : ""}`;
+}
+
+function setFilter(cat, btn) {
+  currentFilter = cat;
+  document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  buildCards();
+}
+
+function filterCards() { buildCards(); }
+
+function copyCard(index, btn) {
+  const card = CARDS[index];
+  const color = getCatColor(card.cat);
+  const icon = getCatIcon(card.cat);
+  const exList = card.ex.map(e => `<li style="margin-bottom:5px;font-size:13px;">${e}</li>`).join("");
+  const toolTags = card.tools.map(t => `<span style="font-size:11px;font-weight:600;padding:4px 10px;border-radius:50px;background:#f0f2f5;color:#555;border:1px solid #e2e6ed;display:inline-block;margin:3px 3px 0 0;">${t}</span>`).join("");
+
+  // Build a clean off-screen card for capture
+  const clone = document.createElement("div");
+  clone.style.cssText = "position:fixed;left:-9999px;top:0;width:420px;background:white;border-radius:16px;overflow:hidden;font-family:'DM Sans',sans-serif;box-shadow:0 4px 24px rgba(0,0,0,0.15);";
+  clone.innerHTML = `
+    <div style="padding:24px 22px 20px;background:linear-gradient(145deg,${color}ee,${color}cc);color:white;position:relative;min-height:120px;display:flex;flex-direction:column;justify-content:flex-end;">
+      <span style="position:absolute;top:14px;right:16px;font-size:2rem;opacity:0.3;">${icon}</span>
+      <span style="font-size:10px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;opacity:0.85;background:rgba(255,255,255,0.15);display:inline-block;padding:3px 10px;border-radius:50px;margin-bottom:6px;">${card.cat}</span>
+      <div style="font-family:'Space Grotesk',sans-serif;font-size:1.4rem;font-weight:700;line-height:1.2;">${card.title}</div>
+    </div>
+    <div style="padding:18px 20px;display:flex;flex-direction:column;gap:14px;">
+      <div>
+        <div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:#999;margin-bottom:4px;">Descripción</div>
+        <div style="font-size:13px;color:#444;line-height:1.55;">${card.desc}</div>
+      </div>
+      <div>
+        <div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:#999;margin-bottom:4px;">Ejemplos</div>
+        <ul style="font-size:13px;color:#555;line-height:1.5;padding-left:16px;">${exList}</ul>
+      </div>
+    </div>
+    <div style="padding:12px 20px 16px;border-top:1px solid #e0e4eb;display:flex;flex-wrap:wrap;gap:6px;">${toolTags}</div>
+    <div style="padding:6px 20px 14px;text-align:right;font-size:10px;color:#bbb;">Microsoft AI Cards 2025</div>
+  `;
+  document.body.appendChild(clone);
+
+  html2canvas(clone, { scale: 2, backgroundColor: "#ffffff", useCORS: true, logging: false }).then(canvas => {
+    document.body.removeChild(clone);
+    canvas.toBlob(blob => {
+      if (!blob) { showToast("❌ Error al generar imagen"); return; }
+      const item = new ClipboardItem({ "image/png": blob });
+      navigator.clipboard.write([item]).then(() => {
+        btn.classList.add("copied");
+        btn.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> ¡Copiada!`;
+        showToast("✅ ¡Imagen copiada! Pégala en Miro con Ctrl+V / Cmd+V");
+        setTimeout(() => {
+          btn.classList.remove("copied");
+          btn.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copiar imagen`;
+        }, 2500);
+      }).catch(() => {
+        // Fallback: download
+        const link = document.createElement("a");
+        link.download = `${card.title.replace(/\s+/g,"-")}.png`;
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+        showToast("📥 Imagen descargada (pégala en Miro arrastrando el archivo)");
+        document.body.removeChild(clone);
+      });
+    }, "image/png");
+  });
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 3200);
+}
+
+// Init
+buildCards();
+</script>
+</body>
+</html>
